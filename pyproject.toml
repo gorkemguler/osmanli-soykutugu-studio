@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osmanli-soykutugu-studio"
+version = "1.0.0"
+description = "Yerel-öncelikli (Local-First) e-Devlet Alt-Üst Soy Analizi, İnteraktif SVG Soy Ağacı Stüdyosu, Osmanlıca Kanıt Levhası ve A4 PDF Rapor Motoru"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    {name = "Görkem Güler"}
+]
+keywords = [
+    "genealogy",
+    "soykutugu",
+    "edevlet",
+    "ottoman-archives",
+    "devlet-arsivleri",
+    "pdf-report",
+    "svg-pedigree",
+    "local-first",
+    "fastapi",
+    "agent-skill",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: Turkish",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Sociology :: History",
+]
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "pydantic>=2.8.0",
+    "pillow>=10.4.0",
+    "click>=8.1.0",
+    "rich>=13.7.0",
+    "python-multipart>=0.0.9",
+    "pypdf>=5.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.scripts]
+soykutugu = "soykutugu_studio.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/gorkemguler/osmanli-soykutugu-studio"
+Repository = "https://github.com/gorkemguler/osmanli-soykutugu-studio"
+Issues = "https://github.com/gorkemguler/osmanli-soykutugu-studio/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+soykutugu_studio = ["web/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,119 @@
+{
+  "kisi": "Ali Demir (Örnek Sentetik Aile)",
+  "subtitle": "Eskişehir / Sivrihisar (Kaymaz) & Kastamonu / Taşköprü (Alatarla) — Tamamen Kurgusal & Anonim Demo Raporu",
+  "date_span": "1831 – 2026 · Sentetik Demo",
+  "highlight_title": "Sentetik Demo Projesi — Tüm Özellikleri Güvenle Test Edin",
+  "highlight_body": "Bu dosyadaki tüm kişi adları, doğum tarihleri, Cilt-Hâne numaraları ve arşiv örnekleri <strong>%100 kurgusal/sentetik</strong> olup gerçek hiçbir kişiye ait değildir. Kendi e-Devlet Alt-Üst Soy PDF dosyanızı yerel Web Stüdyosuna sürükleyip bırakarak birkaç saniyede kendi aile raporunuzu üretebilirsiniz.",
+  "rows": [
+    {"sira": 1, "c": "E", "yakinlik": "Babasının Babasının Babasının Babasının Babası", "ad": "SÜLEYMAN", "soyad": "-", "baba": "OSMAN", "ana": "FATMA", "dogum_yeri": "SİVRİHİSAR", "dogum_tarihi": "01/07/1838", "kutuk": "Eskişehir/Sivrihisar/KAYMAZ MAHALLESİ", "chb": "14-42-1", "medeni": "Evli", "durum": "Ölüm 12/04/1912"},
+    {"sira": 2, "c": "K", "yakinlik": "Babasının Babasının Babasının Babasının Annesi", "ad": "AYŞE", "soyad": "-", "baba": "MEHMET", "ana": "EMİNE", "dogum_yeri": "SİVRİHİSAR", "dogum_tarihi": "01/07/1844", "kutuk": "Eskişehir/Sivrihisar/KAYMAZ MAHALLESİ", "chb": "14-42-2", "medeni": "Dul", "durum": "Ölüm 03/09/1921"},
+    {"sira": 3, "c": "E", "yakinlik": "Annesinin Babasının Babasının Babası", "ad": "HÜSEYİN", "soyad": "-", "baba": "HASAN", "ana": "HATİCE", "dogum_yeri": "TAŞKÖPRÜ", "dogum_tarihi": "01/07/1846", "kutuk": "Kastamonu/Taşköprü/ALATARLA KÖYÜ", "chb": "08-19-1", "medeni": "Evli", "durum": "Ölüm 19/11/1918"},
+    {"sira": 4, "c": "K", "yakinlik": "Annesinin Babasının Babasının Annesi", "ad": "ZELİHA", "soyad": "-", "baba": "AHMET", "ana": "ŞERİFE", "dogum_yeri": "TAŞKÖPRÜ", "dogum_tarihi": "01/07/1852", "kutuk": "Kastamonu/Taşköprü/ALATARLA KÖYÜ", "chb": "08-19-2", "medeni": "Dul", "durum": "Ölüm 22/02/1928"},
+    {"sira": 5, "c": "E", "yakinlik": "Babasının Annesinin Babasının Babası", "ad": "İBRAHİM", "soyad": "-", "baba": "MUSTAFA", "ana": "HAVVA", "dogum_yeri": "KAYMAZ", "dogum_tarihi": "01/07/1855", "kutuk": "Eskişehir/Sivrihisar/KAYMAZ MAHALLESİ", "chb": "14-88-1", "medeni": "Evli", "durum": "Ölüm 07/06/1924"},
+    {"sira": 6, "c": "K", "yakinlik": "Babasının Annesinin Babasının Annesi", "ad": "HANİFE", "soyad": "YILDIRIM", "baba": "ALİ", "ana": "KEZİBAN", "dogum_yeri": "KAYMAZ", "dogum_tarihi": "01/07/1860", "kutuk": "Eskişehir/Sivrihisar/KAYMAZ MAHALLESİ", "chb": "14-88-2", "medeni": "Dul", "durum": "Ölüm 14/01/1940"},
+    {"sira": 7, "c": "E", "yakinlik": "Annesinin Annesinin Babasının Babası", "ad": "HALİL", "soyad": "-", "baba": "ÖMER", "ana": "RABİA", "dogum_yeri": "KASTAMONU", "dogum_tarihi": "01/07/1858", "kutuk": "Kastamonu/Taşköprü/ALATARLA KÖYÜ", "chb": "08-31-1", "medeni": "Evli", "durum": "Ölüm 10/08/1922"},
+    {"sira": 8, "c": "K", "yakinlik": "Annesinin Annesinin Babasının Annesi", "ad": "EMİNE", "soyad": "KAYA", "baba": "İSMAİL", "ana": "AYŞE", "dogum_yeri": "TAŞKÖPRÜ", "dogum_tarihi": "01/07/1864", "kutuk": "Kastamonu/Taşköprü/ALATARLA KÖYÜ", "chb": "08-31-2", "medeni": "Dul", "durum": "Ölüm 28/03/1944"},
+    {"sira": 9, "c": "E", "yakinlik": "Babasının Babasının Babasının Babası", "ad": "OSMAN", "soyad": "DEMİR", "baba": "SÜLEYMAN", "ana": "AYŞE", "dogum_yeri": "KAYMAZ", "dogum_tarihi": "01/07/1872", "kutuk": "Eskişehir/Sivrihisar/KAYMAZ MAHALLESİ", "chb": "14-42-4", "medeni": "Evli", "durum": "Ölüm 15/10/1946"},
+    {"sira": 10, "c": "K", "yakinlik": "Babasının Babasının Babasının Annesi", "ad": "FATMA", "soyad": "DEMİR", "baba": "BEKİR", "ana": "GÜLSÜM", "dogum_yeri": "KAYMAZ", "dogum_tarihi": "01/07/1877", "kutuk": "Eskişehir/Sivrihisar/KAYMAZ MAHALLESİ", "chb": "14-42-5", "medeni": "Dul", "durum": "Ölüm 09/05/1958"},
+    {"sira": 11, "c": "E", "yakinlik": "Annesinin Babasının Babası", "ad": "HASAN", "soyad": "ÇELİK", "baba": "HÜSEYİN", "ana": "ZELİHA", "dogum_yeri": "ALATARLA", "dogum_tarihi": "01/07/1879", "kutuk": "Kastamonu/Taşköprü/ALATARLA KÖYÜ", "chb": "08-19-5", "medeni": "Evli", "durum": "Ölüm 02/12/1953"},
+    {"sira": 12, "c": "K", "yakinlik": "Annesinin Babasının Annesi", "ad": "HATİCE", "soyad": "ÇELİK", "baba": "MUSA", "ana": "FATMA", "dogum_yeri": "ALATARLA", "dogum_tarihi": "01/07/1884", "kutuk": "Kastamonu/Taşköprü/ALATARLA KÖYÜ", "chb": "08-19-6", "medeni": "Dul", "durum": "Ölüm 18/07/1965"},
+    {"sira": 13, "c": "E", "yakinlik": "Babasının Annesinin Babası", "ad": "MUSTAFA", "soyad": "YILDIRIM", "baba": "İBRAHİM", "ana": "HANİFE", "dogum_yeri": "KAYMAZ", "dogum_tarihi": "01/07/1886", "kutuk": "Eskişehir/Sivrihisar/KAYMAZ MAHALLESİ", "chb": "14-88-6", "medeni": "Evli", "durum": "Ölüm 21/04/1961"},
+    {"sira": 14, "c": "K", "yakinlik": "Babasının Annesinin Annesi", "ad": "SANİYE", "soyad": "YILDIRIM", "baba": "ÖMER", "ana": "AYŞE", "dogum_yeri": "SİVRİHİSAR", "dogum_tarihi": "01/07/1891", "kutuk": "Eskişehir/Sivrihisar/KAYMAZ MAHALLESİ", "chb": "14-88-7", "medeni": "Dul", "durum": "Ölüm 30/11/1973"},
+    {"sira": 15, "c": "E", "yakinlik": "Annesinin Annesinin Babası", "ad": "ÖMER", "soyad": "KAYA", "baba": "HALİL", "ana": "EMİNE", "dogum_yeri": "ALATARLA", "dogum_tarihi": "01/07/1893", "kutuk": "Kastamonu/Taşköprü/ALATARLA KÖYÜ", "chb": "08-31-6", "medeni": "Evli", "durum": "Ölüm 11/01/1969"},
+    {"sira": 16, "c": "K", "yakinlik": "Annesinin Annesinin Annesi", "ad": "KAMİLE", "soyad": "KAYA", "baba": "YUSUF", "ana": "ZELİHA", "dogum_yeri": "TAŞKÖPRÜ", "dogum_tarihi": "01/07/1898", "kutuk": "Kastamonu/Taşköprü/ALATARLA KÖYÜ", "chb": "08-31-7", "medeni": "Dul", "durum": "Ölüm 05/08/1980"},
+    {"sira": 17, "c": "E", "yakinlik": "Babasının Babasının Babası", "ad": "SÜLEYMAN", "soyad": "DEMİR", "baba": "OSMAN", "ana": "FATMA", "dogum_yeri": "KAYMAZ", "dogum_tarihi": "14/03/1906", "kutuk": "Eskişehir/Sivrihisar/KAYMAZ MAHALLESİ", "chb": "14-42-11", "medeni": "Evli", "durum": "Ölüm 17/06/1982"},
+    {"sira": 18, "c": "K", "yakinlik": "Babasının Babasının Annesi", "ad": "HASİBE", "soyad": "DEMİR", "baba": "MEHMET", "ana": "AYŞE", "dogum_yeri": "KAYMAZ", "dogum_tarihi": "01/07/1910", "kutuk": "Eskişehir/Sivrihisar/KAYMAZ MAHALLESİ", "chb": "14-42-12", "medeni": "Dul", "durum": "Ölüm 24/09/1991"},
+    {"sira": 19, "c": "E", "yakinlik": "Babasının Babası", "ad": "MEHMET", "soyad": "DEMİR", "baba": "SÜLEYMAN", "ana": "HASİBE", "dogum_yeri": "SİVRİHİSAR", "dogum_tarihi": "12/05/1936", "kutuk": "Eskişehir/Sivrihisar/KAYMAZ MAHALLESİ", "chb": "14-42-21", "medeni": "Evli", "durum": "Ölüm 08/02/2008"},
+    {"sira": 20, "c": "K", "yakinlik": "Babasının Annesi", "ad": "ZEYNEP", "soyad": "DEMİR", "baba": "MUSTAFA", "ana": "SANİYE", "dogum_yeri": "KAYMAZ", "dogum_tarihi": "20/08/1940", "kutuk": "Eskişehir/Sivrihisar/KAYMAZ MAHALLESİ", "chb": "14-42-24", "medeni": "Dul", "durum": "Ölüm 15/11/2019"},
+    {"sira": 21, "c": "E", "yakinlik": "Annesinin Babası", "ad": "AHMET", "soyad": "ÇELİK", "baba": "HASAN", "ana": "HATİCE", "dogum_yeri": "TAŞKÖPRÜ", "dogum_tarihi": "04/04/1939", "kutuk": "Kastamonu/Taşköprü/ALATARLA KÖYÜ", "chb": "08-19-18", "medeni": "Evli", "durum": "Ölüm 19/09/2014"},
+    {"sira": 22, "c": "K", "yakinlik": "Annesinin Annesi", "ad": "AYŞE", "soyad": "ÇELİK", "baba": "ÖMER", "ana": "KAMİLE", "dogum_yeri": "ALATARLA", "dogum_tarihi": "17/10/1943", "kutuk": "Kastamonu/Taşköprü/ALATARLA KÖYÜ", "chb": "08-19-22", "medeni": "Dul", "durum": "Sağ"},
+    {"sira": 23, "c": "E", "yakinlik": "Babası", "ad": "KEMAL", "soyad": "DEMİR", "baba": "MEHMET", "ana": "ZEYNEP", "dogum_yeri": "ESKİŞEHİR", "dogum_tarihi": "10/02/1968", "kutuk": "Eskişehir/Sivrihisar/KAYMAZ MAHALLESİ", "chb": "14-42-35", "medeni": "Evli", "durum": "Sağ"},
+    {"sira": 24, "c": "K", "yakinlik": "Annesi", "ad": "SEVGİ", "soyad": "DEMİR", "baba": "AHMET", "ana": "AYŞE", "dogum_yeri": "KASTAMONU", "dogum_tarihi": "22/06/1971", "kutuk": "Eskişehir/Sivrihisar/KAYMAZ MAHALLESİ", "chb": "14-42-41", "medeni": "Evli", "durum": "Sağ"},
+    {"sira": 25, "c": "E", "yakinlik": "Kendisi", "ad": "ALİ", "soyad": "DEMİR", "baba": "KEMAL", "ana": "SEVGİ", "dogum_yeri": "ESKİŞEHİR", "dogum_tarihi": "15/05/1996", "kutuk": "Eskişehir/Sivrihisar/KAYMAZ MAHALLESİ", "chb": "14-42-44", "medeni": "Bekâr", "durum": "Sağ"}
+  ],
+  "findings": [
+    {
+      "title": "1840 Sivrihisar Kaymaz Nüfus Sayımı Örneği",
+      "confidence": "ÇOK GÜÇLÜ EŞLEŞME",
+      "boa_ref": "DEMO · NFS.d 0000 · Mi=3",
+      "date_label": "1840 (H. 1256)",
+      "summary": "Sentetik demo: 1838 doğumlu Süleyman b. Osman kaydı, 1840 örnek sayımında Hâne 12'de 'Osman v. Mustafa (32) → Oğlu Süleyman (2 yaş)' olarak eşleştirilmektedir.",
+      "accent": "burgundy"
+    },
+    {
+      "title": "1845 Temettuat Mal Varlığı & Mühür Örneği",
+      "confidence": "KESİN KANIT",
+      "boa_ref": "DEMO · ML.VRD.TMT.d 0000 · Mi=12",
+      "date_label": "1845 (H. 1261)",
+      "summary": "Sentetik demo: Köyün yıllık tahmini temettuat toplamı, tarla-bağ dökümü ve muhtar-imam mühürleriyle ekonomik profilin rapora nasıl işlendiğini gösterir.",
+      "accent": "gold"
+    },
+    {
+      "title": "Taşköprü Alatarla Anne Tarafı Aday Daraltması",
+      "confidence": "GÜÇLÜ ADAY",
+      "boa_ref": "DEMO · NFS.d 0001 · Mi=9",
+      "date_label": "1840 (H. 1256)",
+      "summary": "Sentetik demo: 1846 doğumlu Hüseyin b. Hasan kaydının babası Hasan için köydeki yaş-uyumlu 3 hânenin nasıl listelendiğini örnekler.",
+      "accent": "gold"
+    },
+    {
+      "title": "1905 Nüfus Müdürlüğü Lakap Köprüsü",
+      "confidence": "1905 KÖPRÜSÜ",
+      "boa_ref": "Cilt 14 Hâne 42 & Cilt 08 Hâne 19",
+      "date_label": "1905 (R. 1320)",
+      "summary": "Sivrihisar ve Taşköprü İlçe Nüfus Müdürlükleri için otomatik hazırlanan dilekçe taslaklarıyla Osmanlıca sülâle lakabının nasıl doğrulandığını gösterir.",
+      "accent": "burgundy"
+    }
+  ],
+  "plates": [
+    {
+      "code": "D01",
+      "title": "Sentetik Örnek Levha — 1840 Nüfus Defteri Açılış & Hâne Kaydı (Kurgusal)",
+      "boa_ref": "SENTETİK DEMO · NFS.d ÖRNEK · Mi=3",
+      "image_path": "demo_plates/D01_sentetik_nufus_ornek.jpg",
+      "caption": "Bu görsel tamamen programatik olarak üretilmiş kurgusal bir demo levhasıdır. Kendi araştırmanızda kırptığınız gerçek 1:1 arşiv kesitleri bu düzende rapora yerleşir.",
+      "section": "paternal"
+    },
+    {
+      "code": "D02",
+      "title": "Sentetik Örnek Levha — 1845 Temettuat Toplamı & Köy Mühürleri (Kurgusal)",
+      "boa_ref": "SENTETİK DEMO · TMT.d ÖRNEK · Mi=12",
+      "image_path": "demo_plates/D02_sentetik_temettuat_ornek.jpg",
+      "caption": "Çift panelli karşılaştırma levhası örneği: solda hâne gelir dökümü, sağda köy kapanış yekûnu ve mühür düzeni.",
+      "section": "maternal"
+    }
+  ],
+  "origins": [
+    {
+      "title": "İç Anadolu Geçiş Kuşağı (Sivrihisar / Kaymaz)",
+      "body": "Sentetik demo notu: Baba tarafı kütüğünün toplandığı Sivrihisar platosu, tarih boyunca Anadolu kervan yolları ve Türkmen yerleşim kuşağı üzerinde yer almıştır.",
+      "accent": "burgundy"
+    },
+    {
+      "title": "Gökırmak Vadisi Yerleşimi (Taşköprü / Alatarla)",
+      "body": "Sentetik demo notu: Anne tarafının toplandığı Taşköprü havzası, Candaroğulları ve Osmanlı Kastamonu Sancağı tahrirlerinden itibaren kesintisiz tarım köylerini barındırır.",
+      "accent": "gold"
+    }
+  ],
+  "origins_summary": "Bu bölüm, araştırmanızda elde ettiğiniz 16.–19. yüzyıl tahrir, aşiret ve yerleşim verilerini aile bireylerinin kolayca okuyabileceği tek bir tarihî hikâyede birleştirir.",
+  "esatis_items": [
+    {
+      "fon_no": "NFS.d (Örnek)",
+      "tarih": "1840",
+      "mi_list": "Mi=0, 3, 12",
+      "reason": "Örnek bütçeli sipariş satırı: yalnızca kapak, köy başlangıcı ve hedef hâne pozları."
+    },
+    {
+      "fon_no": "ML.VRD.TMT.d (Örnek)",
+      "tarih": "1845",
+      "mi_list": "Mi=2, 18",
+      "reason": "Örnek bütçeli sipariş satırı: hedef hâne mal varlığı ve köy mühür kapanış sayfası."
+    }
+  ],
+  "paternal_archival_notes": {
+    "B-B-B-B-B": "1840 Demo Hâne 12 | Osman v. Mustafa (32) | → Süleyman (2 yaş)"
+  },
+  "maternal_archival_notes": {
+    "A-B-B-B": "1840 Demo Hâne 8 | Hasan v. Ali (28) | Taşköprü Alatarla"
+  }
+}

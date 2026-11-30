@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Osmanlı Soykütüğü Stüdyosu — Local-First Arşiv & PDF Motoru</title>
+<style>
+  :root {
+    --burgundy: #7A1E2B;
+    --burgundy-dark: #4A1019;
+    --burgundy-deep: #2C0A10;
+    --gold: #C29645;
+    --gold-light: #F3DBA8;
+    --parchment: #FAF7F1;
+    --card: #FFFFFF;
+    --ink: #231F1B;
+    --muted: #655B51;
+    --border: #E5DBCA;
+    --green: #1B6B46;
+    --green-bg: #EBF7F1;
+    --amber: #9A5B13;
+    --amber-bg: #FEF6E7;
+    --blue: #234E7A;
+    --blue-bg: #EDF4FB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(135deg, var(--burgundy-deep) 0%, var(--burgundy-dark) 55%, var(--burgundy) 100%);
+    color: #FAF6EF;
+    border-bottom: 2px solid var(--gold);
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 4px 18px rgba(44,10,16,0.22);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .crest {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: rgba(194,150,69,0.18); border: 1.5px solid var(--gold);
+    display: grid; place-items: center; font-family: Georgia, serif;
+    font-size: 18px; font-weight: 700; color: var(--gold-light);
+  }
+  .brand h1 { font-family: Georgia, serif; font-size: 18px; letter-spacing: 0.2px; }
+  .brand-sub { font-size: 11.5px; color: #E4D0B2; display: flex; align-items: center; gap: 8px; }
+  .privacy-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(27,107,70,0.35); border: 1px solid rgba(155,212,184,0.55);
+    color: #C7F2DA; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 600;
+  }
+  .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button, .btn {
+    border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px;
+    font-weight: 600; cursor: pointer; transition: all 0.16s ease;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-gold { background: linear-gradient(180deg, #D5AA57, #B78A36); color: #24130B; }
+  .btn-gold:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .btn-outline { background: rgba(255,255,255,0.1); color: #FAF6EF; border: 1px solid rgba(243,219,168,0.45); }
+  .btn-outline:hover { background: rgba(255,255,255,0.18); }
+  .btn-burgundy { background: var(--burgundy); color: #FFFFFF; }
+  .btn-burgundy:hover { background: var(--burgundy-dark); }
+  .btn-soft { background: #F2ECE0; color: var(--ink); border: 1px solid var(--border); }
+  .btn-soft:hover { background: #E9DFCD; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+  .tabs-bar {
+    background: #FFFFFF; border-bottom: 1px solid var(--border);
+    padding: 0 24px; display: flex; gap: 6px; overflow-x: auto;
+  }
+  .tab-btn {
+    background: transparent; color: var(--muted); border-radius: 0;
+    border-bottom: 2.5px solid transparent; padding: 12px 14px; font-size: 13.5px;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--burgundy); }
+  .tab-btn.active { color: var(--burgundy-dark); border-bottom-color: var(--burgundy); font-weight: 700; }
+
+  main { max-width: 1280px; margin: 0 auto; padding: 20px 24px 48px 24px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .dropzone {
+    background: #FFFFFF; border: 2px dashed var(--gold); border-radius: 14px;
+    padding: 34px 24px; text-align: center; margin-bottom: 20px;
+    transition: all 0.18s ease; cursor: pointer;
+  }
+  .dropzone.dragover { background: #FBF5E8; border-color: var(--burgundy); transform: scale(1.005); }
+  .dropzone h2 { font-family: Georgia, serif; color: var(--burgundy-dark); font-size: 20px; margin-bottom: 6px; }
+  .dropzone p { color: var(--muted); font-size: 13.5px; max-width: 640px; margin: 0 auto 14px auto; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--burgundy);
+    border-radius: 10px; padding: 16px 18px; box-shadow: 0 2px 8px rgba(35,31,27,0.04);
+  }
+  .kpi.gold { border-top-color: var(--gold); }
+  .kpi-num { font-family: Georgia, serif; font-size: 26px; font-weight: 700; color: var(--burgundy-dark); line-height: 1.15; }
+  .kpi-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 2px 10px rgba(35,31,27,0.04);
+  }
+  .card h3 {
+    font-family: Georgia, serif; font-size: 16px; color: var(--burgundy-dark);
+    margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: var(--burgundy-dark); color: #FAF6EF; text-align: left; padding: 8px 10px; font-size: 12px; }
+  td { padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:nth-child(even) td { background: #FCFAF6; }
+
+  .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    background: #F7F1E5; border: 1px solid #DFCDAE; color: var(--burgundy-dark);
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    cursor: pointer;
+  }
+  .chip:hover { background: #EFE3CE; }
+
+  .pedigree-toolbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; margin-bottom: 12px;
+  }
+  .svg-stage {
+    background: #FCF9F4; border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; overflow: auto; max-height: 620px;
+  }
+  .svg-inner { transform-origin: top left; transition: transform 0.15s ease; }
+
+  .inspector {
+    background: #FBF7EE; border: 1px solid #E2CCA0; border-left: 4px solid var(--gold);
+    border-radius: 8px; padding: 14px 16px; margin-top: 12px; font-size: 13px;
+  }
+
+  .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 10px; }
+  label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  input, select, textarea {
+    width: 100%; padding: 8px 10px; border: 1px solid #D5C8B3; border-radius: 7px;
+    font-size: 13px; font-family: inherit; background: #FFFFFF; color: var(--ink);
+  }
+  textarea { min-height: 76px; resize: vertical; }
+
+  .cal-result {
+    background: linear-gradient(135deg, #2D0B12, #5B1521); color: #FAF6EF;
+    border-radius: 10px; padding: 18px 20px; margin-top: 12px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  }
+  @media (max-width: 720px) { .cal-result { grid-template-columns: 1fr; } }
+  .cal-box { background: rgba(255,255,255,0.08); border: 1px solid rgba(212,175,106,0.38); border-radius: 8px; padding: 12px; }
+  .cal-lbl { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 4px; }
+  .cal-val { font-family: Georgia, serif; font-size: 15.5px; font-weight: 700; }
+
+  .plate-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .plate-card {
+    background: var(--parchment); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+  }
+  .plate-card img { width: 100%; max-height: 220px; object-fit: contain; border-radius: 6px; border: 1px solid var(--border); background: #F3EDE2; margin: 8px 0; }
+
+  .petition-card {
+    background: #FDFBF7; border: 1px dashed #B89D72; border-radius: 10px; padding: 16px; margin-bottom: 14px;
+  }
+  .petition-card pre {
+    white-space: pre-wrap; font-family: Georgia, serif; font-size: 13px; line-height: 1.55;
+    color: var(--ink); margin: 10px 0; background: #FFFFFF; padding: 12px; border-radius: 6px; border: 1px solid var(--border);
+  }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .b-kesin { background: var(--green-bg); color: var(--green); }
+  .b-guclu { background: var(--amber-bg); color: var(--amber); }
+  .b-iz { background: var(--blue-bg); color: var(--blue); }
+
+  #toast {
+    position: fixed; bottom: 20px; right: 20px; background: var(--burgundy-deep);
+    color: #FAF6EF; border: 1px solid var(--gold); padding: 10px 16px;
+    border-radius: 8px; font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 99;
+  }
+  #toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="crest">OS</div>
+    <div>
+      <h1>Osmanlı Soykütüğü Stüdyosu</h1>
+      <div class="brand-sub">
+        <span>e-Devlet Alt-Üst Soy · İnteraktif Soy Ağacı · A4 PDF Rapor Motoru</span>
+        <span class="privacy-pill">🔒 %100 Yerel · Dış Sunucuya Veri Gitmez</span>
+      </div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <input type="file" id="fileInput" accept=".pdf,.json,.csv" hidden />
+    <button class="btn-outline" id="btnDemo">✨ Örnek Aile (Demo)</button>
+    <button class="btn-outline" id="btnUpload">📄 e-Devlet PDF / JSON Yükle</button>
+    <button class="btn-gold" id="btnExportPdf" disabled>📕 A4 PDF Rapor İndir</button>
+  </div>
+</header>
+
+<nav class="tabs-bar">
+  <button class="tab-btn active" data-tab="overview">1. Genel Bakış &amp; Kütük Duvarı</button>
+  <button class="tab-btn" data-tab="pedigree">2. İnteraktif Soy Ağacı (SVG)</button>
+  <button class="tab-btn" data-tab="evidence">3. Arşiv Bulguları &amp; Levha Stüdyosu</button>
+  <button class="tab-btn" data-tab="calendar">4. Osmanlıca Tarih Çevirici</button>
+  <button class="tab-btn" data-tab="petitions">5. 1905 Dilekçe &amp; Tam Kütük</button>
+</nav>
+
+<main>
+  <!-- TAB 1: OVERVIEW -->
+  <section class="tab-panel active" id="tab-overview">
+    <div class="dropzone" id="dropzone">
+      <h2>e-Devlet Alt-Üst Soy Belgenizi Buraya Bırakın</h2>
+      <p>
+        Resmî <strong>Alt-Üst Soy Bilgisi Sorgulama (.pdf)</strong> dosyanızı, yapılandırılmış <strong>.json</strong>
+        veya <strong>.csv</strong> tablonuzu seçin. Tüm ayrıştırma, kütük duvarı analizi ve PDF üretimi
+        <strong>yalnızca kendi bilgisayarınızda (127.0.0.1)</strong> çalışır.
+      </p>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <button class="btn-burgundy" id="btnDropPick">Dosya Seç (.pdf / .json / .csv)</button>
+        <button class="btn-soft" id="btnDropDemo">Sentetik Demo Ailesiyle Hemen Dene</button>
+      </div>
+    </div>
+
+    <div id="overviewContent" style="display:none;">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-num" id="kpiTotal">0</div><div class="kpi-lbl">Toplam Kayıtlı Kişi</div></div>
+        <div class="kpi gold"><div class="kpi-num" id="kpiGen">0</div><div class="kpi-lbl">Ulaşılan Kuşak Derinliği</div></div>
+        <div class="kpi"><div class="kpi-num" id="kpiEarliest">—</div><div class="kpi-lbl">En Eski Doğum Yılı (Kütük Duvarı)</div></div>
+        <div class="kpi gold"><div class="kpi-num" id="kpiPetitions">0</div><div class="kpi-lbl">1905 Nüfus Müdürlüğü Hedefi</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Coğrafi Kütük Dağılımı <span id="subjectBadge" class="badge b-kesin"></span></h3>
+          <div id="regionsTable"></div>
+        </div>
+        <div class="card">
+          <h3>BOA Katalog Arama Anahtar Kelimeleri</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
+            <code>katalog.devletarsivleri.gov.tr</code> üzerinde sırayla arayabileceğiniz yer adları (kopyalamak için tıklayın):
+          </p>
+          <div class="chip-wrap" id="boaChips"></div>
+          <div style="margin-top:14px;">
+            <strong style="font-size:12.5px;color:var(--burgundy-dark);">Önerilen Başlangıç Fonları:</strong>
+            <div id="fondsList" style="margin-top:6px;font-size:12.5px;color:var(--muted);"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Baba Tarafı Kütük Duvarı (En Eski Atalar)</h3>
+          <div id="wallPaternal"></div>
+        </div>
+        <div class="card">
+          <h3>Anne Tarafı Kütük Duvarı (En Eski Atalar)</h3>
+          <div id="wallMaternal"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: SVG PEDIGREE -->
+  <section class="tab-panel" id="tab-pedigree">
+    <div class="card">
+      <div class="pedigree-toolbar">
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn-burgundy" id="btnSidePaternal">Baba Tarafı Soy Ağacı</button>
+          <button class="btn-soft" id="btnSideMaternal">Anne Tarafı Soy Ağacı</button>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button class="btn-soft" id="btnZoomOut">−</button>
+          <span id="zoomLbl" style="font-size:12.5px;font-weight:700;min-width:44px;text-align:center;">100%</span>
+          <button class="btn-soft" id="btnZoomIn">+</button>
+          <button class="btn-soft" id="btnDownloadSvg">⬇ SVG İndir</button>
+        </div>
+      </div>
+      <div class="svg-stage">
+        <div class="svg-inner" id="svgContainer">
+          <p style="color:var(--muted);padding:24px;text-align:center;">Soy ağacını görmek için önce bir dosya veya demo yükleyin.</p>
+        </div>
+      </div>
+      <div class="inspector" id="personInspector">
+        <strong>Kişi İnceleyici:</strong> Soy ağacında herhangi bir kişinin kartına tıklayarak tüm e-Devlet bilgilerini görüntüleyin.
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: ARCHIVAL FINDINGS & PLATE BUILDER -->
+  <section class="tab-panel" id="tab-evidence">
+    <div class="grid-2">
+      <div class="card">
+        <h3>Yeni Arşiv Bulgusu Ekle</h3>
+        <div class="form-row">
+          <div><label>Başlık</label><input id="fTitle" placeholder="Ör: 1840 Nüfus Defteri Hâne 7 Eşleşmesi" /></div>
+          <div>
+            <label>Kesinlik Düzeyi</label>
+            <select id="fConf">
+              <option>KESİN KANIT</option>
+              <option>ÇOK GÜÇLÜ EŞLEŞME</option>
+              <option>GÜÇLÜ ADAY</option>
+              <option>1905 KÖPRÜSÜ</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div><label>BOA Fon / Defter No</label><input id="fRef" placeholder="BOA, NFS.d 3221 · Mi=3" /></div>
+          <div><label>Tarih</label><input id="fDate" placeholder="1840 (H. 1256)" /></div>
+        </div>
+        <div style="margin-bottom:10px;"><label>Özet / Paleografi Notu</label><textarea id="fSummary" placeholder="Osmanlıca okuma ve kuşak bağı açıklaması..."></textarea></div>
+        <button class="btn-burgundy" id="btnAddFinding">+ Bulguyu Rapora Ekle</button>
+        <div id="findingsList" style="margin-top:14px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>1:1 Osmanlıca Kanıt Levhası Kırp &amp; Ekle</h3>
+        <div class="form-row">
+          <div><label>Belge Görseli (.jpg / .png)</label><input type="file" id="plateFile" accept="image/*" /></div>
+          <div>
+            <label>Çift Varak Bölme Modu</label>
+            <select id="plateMode">
+              <option value="full">Tam / Özel Kırpma</option>
+              <option value="right">Sağ Varak (Osmanlıca Başlangıç)</option>
+              <option value="left">Sol Varak</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div><label>Levha Kodu</label><input id="pCode" value="L01" /></div>
+          <div><label>BOA Künyesi</label><input id="pRef" placeholder="BOA, NFS.d 3221 · Mi=3" /></div>
+        </div>
+        <div style="margin-bottom:8px;"><label>Levha Başlığı</label><input id="pTitle" placeholder="1840 Köy Açılışı ve Hâne Kaydı" /></div>
+        <div style="margin-bottom:10px;"><label>Altyazı / Transkripsiyon</label><textarea id="pCap" placeholder="Belgeden okunan Osmanlıca satır ve açıklama..."></textarea></div>
+        <button class="btn-burgundy" id="btnAddPlate">✂️ Kırp ve Levha Olarak Ekle</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Rapordaki Kanıt Levhaları <span id="plateCountBadge" class="badge b-guclu">0 Levha</span></h3>
+      <div class="plate-grid" id="platesGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: OTTOMAN CALENDAR CONVERTER -->
+  <section class="tab-panel" id="tab-calendar">
+    <div class="card">
+      <h3>3 Yönlü Osmanlıca Tarih Çevirici (Hicrî Kamerî ↔ Rûmî Malî ↔ Milâdî)</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+        Hicrî ay kısaltmalarını (<code>M, S, Ra, R, Ca, C, B, Ş, N, L, Za, Z</code>), <code>Gurre / Evâ'il / Evâsıt / Evâhir / Selh</code>
+        aralıklarını ve 1 Mart 1333 (1917) Rûmî Takvim Islahı farkını otomatik hesaplar.
+      </p>
+      <div class="chip-wrap" style="margin-bottom:14px;">
+        <span class="chip" onclick="presetCal('hicri','29','Z',1246)">1831 İlk Sayım (H. 29 Z 1246)</span>
+        <span class="chip" onclick="presetCal('hicri','29','Z',1256)">1840 Nüfus Defteri (H. 29 Z 1256)</span>
+        <span class="chip" onclick="presetCal('hicri','29','Z',1261)">1845 Temettuat (H. 29 Z 1261)</span>
+        <span class="chip" onclick="presetCal('rumi','1','Mart',1320)">1904/1905 Esas Defteri (R. 1320)</span>
+        <span class="chip" onclick="presetCal('hicri','gurre','M',1265)">Gurre-i Muharrem 1265</span>
+      </div>
+      <div class="form-row">
+        <div>
+          <label>Kaynak Takvim</label>
+          <select id="calMode">
+            <option value="hicri">Hicrî Kamerî → Rûmî &amp; Milâdî</option>
+            <option value="rumi">Rûmî Malî → Hicrî &amp; Milâdî</option>
+            <option value="miladi">Milâdî → Hicrî &amp; Rûmî</option>
+          </select>
+        </div>
+        <div id="calDayWrap"><label>Gün veya Aralık (1–30 / gurre / evail)</label><input id="calDay" value="29" /></div>
+        <div id="calMonthWrap"><label>Ay (M, Ra, Ca, Z / Mart, Kanunuevvel)</label><input id="calMonth" value="Z" /></div>
+        <div id="calYearWrap"><label>Yıl</label><input id="calYear" type="number" value="1256" /></div>
+        <div id="calIsoWrap" style="display:none;"><label>Milâdî Tarih (YYYY-AA-GG)</label><input id="calIso" value="1839-07-01" /></div>
+      </div>
+      <button class="btn-burgundy" id="btnConvertCal">Tarihi Çevir</button>
+      <div id="calOutput"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: 1905 PETITIONS & FULL TABLE -->
+  <section class="tab-panel" id="tab-petitions">
+    <div class="card">
+      <h3>1905 (Rûmî 1320) Esas Nüfus Defteri Dilekçeleri (Otomatik Hazırlanan Taslaklar)</h3>
+      <div id="petitionsList"></div>
+    </div>
+    <div class="card">
+      <h3>Tam e-Devlet Kayıt Tablosu <input id="tableSearch" placeholder="Ad, baba, köy veya C-H-B ara..." style="width:240px;font-weight:400;" /></h3>
+      <div style="overflow-x:auto;" id="fullTableWrap"></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast"></div>
+
+<script>
+let STATE = {
+  project: null,
+  analysis: null,
+  svg_paternal: '',
+  svg_maternal: '',
+  activeSide: 'paternal',
+  zoom: 1.0,
+  platePreviews: {}
+};
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+function applyBundle(bundle) {
+  STATE.project = bundle.project;
+  STATE.analysis = bundle.analysis;
+  STATE.svg_paternal = bundle.svg_paternal;
+  STATE.svg_maternal = bundle.svg_maternal;
+
+  document.getElementById('btnExportPdf').disabled = false;
+  document.getElementById('overviewContent').style.display = 'block';
+
+  const a = STATE.analysis;
+  document.getElementById('kpiTotal').textContent = a.total_people;
+  document.getElementById('kpiGen').textContent = a.max_generation + ' Kuşak';
+  document.getElementById('kpiEarliest').textContent = a.earliest_year || '—';
+  document.getElementById('kpiPetitions').textContent = a.petitions_1905.length;
+  document.getElementById('subjectBadge').textContent = STATE.project.kisi;
+
+  // Regions table
+  document.getElementById('regionsTable').innerHTML = `
+    <table><thead><tr><th>İl / İlçe</th><th>Mahalle / Köy</th><th>Kol</th><th style="text-align:center;">Kişi</th></tr></thead>
+    <tbody>${a.regions.map(r => `<tr><td><strong>${r.il} / ${r.ilce}</strong></td><td>${r.koy}</td><td>${r.sides.join(', ') || 'Kendisi'}</td><td style="text-align:center;font-weight:700;">${r.count}</td></tr>`).join('')}</tbody></table>`;
+
+  // BOA chips
+  document.getElementById('boaChips').innerHTML = a.boa_search_terms.map(t =>
+    `<span class="chip" onclick="navigator.clipboard?.writeText('${t.replace(/'/g,"\\'")}');toast('Kopyalandı: ${t.replace(/'/g,"\\'")}')">${t}</span>`
+  ).join('');
+  document.getElementById('fondsList').innerHTML = a.recommended_fonds.map(f =>
+    `<div style="margin-bottom:4px;"><code><strong>${f.fon}</strong></code> (${f.donem}): ${f.amac}</div>`
+  ).join('');
+
+  // Wall tables
+  const renderWall = (list) => !list.length ? '<p style="color:var(--muted);">Kayıt yok.</p>' :
+    `<table><thead><tr><th>En Eski Ata</th><th>Baba / Ana</th><th>Kütük &amp; C-H-B</th></tr></thead><tbody>` +
+    list.slice(0, 8).map(w => `<tr><td><strong>${w.name}</strong><br><small style="color:var(--muted);">${w.generation}. Kuşak · ${w.dogum_tarihi}</small></td><td>b. <strong>${w.baba}</strong><br>a. ${w.ana}</td><td>${w.kutuk}<br><code>${w.chb}</code></td></tr>`).join('') +
+    `</tbody></table>`;
+  document.getElementById('wallPaternal').innerHTML = renderWall(a.kutuk_wall_paternal);
+  document.getElementById('wallMaternal').innerHTML = renderWall(a.kutuk_wall_maternal);
+
+  renderPedigree();
+  renderFindings();
+  renderPlates();
+  renderPetitions();
+  renderFullTable('');
+}
+
+function renderPedigree() {
+  const wrap = document.getElementById('svgContainer');
+  wrap.innerHTML = STATE.activeSide === 'paternal' ? STATE.svg_paternal : STATE.svg_maternal;
+  wrap.style.transform = `scale(${STATE.zoom})`;
+  document.getElementById('zoomLbl').textContent = Math.round(STATE.zoom * 100) + '%';
+
+  wrap.querySelectorAll('.pedigree-node').forEach(node => {
+    node.addEventListener('click', () => {
+      const sira = Number(node.dataset.sira);
+      const person = STATE.project.rows.find(r => r.sira === sira);
+      if (!person) return;
+      document.getElementById('personInspector').innerHTML = `
+        <strong>#${person.sira} · ${person.ad} ${person.soyad === '-' ? '' : person.soyad}</strong> (${person.c}) — <em>${person.yakinlik}</em><br>
+        <strong>Baba / Ana:</strong> ${person.baba} / ${person.ana} &nbsp;·&nbsp;
+        <strong>Doğum:</strong> ${person.dogum_yeri} (${person.dogum_tarihi}) &nbsp;·&nbsp;
+        <strong>Kütük:</strong> ${person.kutuk} (<code>${person.chb}</code>) &nbsp;·&nbsp;
+        <strong>Durum:</strong> ${person.durum}
+      `;
+    });
+  });
+}
+
+function renderFindings() {
+  const list = STATE.project?.findings || [];
+  document.getElementById('findingsList').innerHTML = list.map((f, i) => `
+    <div style="background:#FAF7F2;border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:8px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <strong>${i+1}. ${f.title}</strong>
+        <span class="badge ${f.confidence.includes('KESİN') ? 'b-kesin' : 'b-guclu'}">${f.confidence}</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">${f.summary} ${f.boa_ref ? `<code>${f.boa_ref}</code>` : ''}</div>
+    </div>
+  `).join('') || '<p style="font-size:12.5px;color:var(--muted);">Henüz arşiv bulgusu eklenmedi.</p>';
+}
+
+function renderPlates() {
+  const plates = STATE.project?.plates || [];
+  document.getElementById('plateCountBadge').textContent = plates.length + ' Levha';
+  document.getElementById('platesGrid').innerHTML = plates.map((p, idx) => `
+    <div class="plate-card">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;">
+        <strong>Levha ${p.code} · ${p.title}</strong>
+        <code>${p.boa_ref}</code>
+      </div>
+      ${STATE.platePreviews[p.image_path] ? `<img src="${STATE.platePreviews[p.image_path]}" alt="${p.title}" />` : ''}
+      <p style="font-size:12px;color:var(--muted);margin-top:6px;">${p.caption}</p>
+    </div>
+  `).join('') || '<p style="font-size:13px;color:var(--muted);">Henüz kanıt levhası eklenmedi. Yukarıdaki panelden kırpıp ekleyebilirsiniz.</p>';
+}
+
+function renderPetitions() {
+  const pets = STATE.analysis?.petitions_1905 || [];
+  document.getElementById('petitionsList').innerHTML = pets.map((p, i) => `
+    <div class="petition-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong style="color:var(--burgundy-dark);">${i+1}. ${p.mudurluk}</strong>
+        <button class="btn-soft" onclick="copyPetition(${i})">📋 Dilekçeyi Kopyala</button>
+      </div>
+      <pre>${p.draft_text}</pre>
+    </div>
+  `).join('') || '<p style="color:var(--muted);">Veri yüklendiğinde dilekçeler otomatik oluşur.</p>';
+}
+
+function copyPetition(idx) {
+  const txt = STATE.analysis.petitions_1905[idx].draft_text;
+  navigator.clipboard?.writeText(txt);
+  toast('1905 dilekçe metni panoya kopyalandı!');
+}
+
+function renderFullTable(q) {
+  const rows = (STATE.project?.rows || []).filter(r => {
+    if (!q) return true;
+    const hay = `${r.ad} ${r.soyad} ${r.baba} ${r.ana} ${r.dogum_yeri} ${r.kutuk} ${r.chb} ${r.yakinlik}`.toLowerCase();
+    return hay.includes(q.toLowerCase());
+  });
+  document.getElementById('fullTableWrap').innerHTML = `
+    <table><thead><tr><th>No</th><th>C</th><th>Ad Soyad</th><th>Baba / Ana</th><th>Doğum</th><th>Kütük</th><th>C-H-B</th><th>Durum</th></tr></thead>
+    <tbody>${rows.map(r => `<tr><td><strong>${r.sira}</strong></td><td>${r.c}</td><td><strong>${r.ad} ${r.soyad === '-' ? '' : r.soyad}</strong></td><td>${r.baba} / ${r.ana}</td><td>${r.dogum_yeri} · ${r.dogum_tarihi}</td><td>${r.kutuk}</td><td><code>${r.chb}</code></td><td>${r.durum}</td></tr>`).join('')}</tbody></table>`;
+}
+
+// File upload & Demo
+async function uploadFile(file) {
+  const fd = new FormData();
+  fd.append('file', file);
+  toast('Dosya yerel olarak ayrıştırılıyor...');
+  const resp = await fetch('/api/import', { method: 'POST', body: fd });
+  if (!resp.ok) {
+    const err = await resp.json().catch(() => ({ detail: 'Ayrıştırma hatası' }));
+    return toast('Hata: ' + err.detail);
+  }
+  applyBundle(await resp.json());
+  toast('Soy ağacı yüklendi!');
+}
+
+async function loadDemo() {
+  toast('Sentetik demo ailesi yükleniyor...');
+  const resp = await fetch('/api/demo');
+  if (!resp.ok) return toast('Demo yüklenemedi.');
+  applyBundle(await resp.json());
+  toast('Sentetik demo projesi hazır!');
+}
+
+document.getElementById('btnDemo').onclick = loadDemo;
+document.getElementById('btnDropDemo').onclick = loadDemo;
+document.getElementById('btnUpload').onclick = () => document.getElementById('fileInput').click();
+document.getElementById('btnDropPick').onclick = () => document.getElementById('fileInput').click();
+document.getElementById('fileInput').onchange = (e) => { if (e.target.files[0]) uploadFile(e.target.files[0]); };
+
+const dz = document.getElementById('dropzone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.classList.remove('dragover');
+  if (e.dataTransfer.files[0]) uploadFile(e.dataTransfer.files[0]);
+});
+
+// Pedigree buttons
+document.getElementById('btnSidePaternal').onclick = () => {
+  STATE.activeSide = 'paternal';
+  document.getElementById('btnSidePaternal').className = 'btn-burgundy';
+  document.getElementById('btnSideMaternal').className = 'btn-soft';
+  renderPedigree();
+};
+document.getElementById('btnSideMaternal').onclick = () => {
+  STATE.activeSide = 'maternal';
+  document.getElementById('btnSideMaternal').className = 'btn-burgundy';
+  document.getElementById('btnSidePaternal').className = 'btn-soft';
+  renderPedigree();
+};
+document.getElementById('btnZoomIn').onclick = () => { STATE.zoom = Math.min(2.0, STATE.zoom + 0.15); renderPedigree(); };
+document.getElementById('btnZoomOut').onclick = () => { STATE.zoom = Math.max(0.6, STATE.zoom - 0.15); renderPedigree(); };
+document.getElementById('btnDownloadSvg').onclick = () => {
+  const svg = STATE.activeSide === 'paternal' ? STATE.svg_paternal : STATE.svg_maternal;
+  if (!svg) return;
+  const blob = new Blob([svg], { type: 'image/svg+xml' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `soy_agaci_${STATE.activeSide}.svg`;
+  a.click();
+};
+
+// Add finding
+document.getElementById('btnAddFinding').onclick = () => {
+  if (!STATE.project) return toast('Önce bir dosya veya demo yükleyin.');
+  const title = document.getElementById('fTitle').value.trim();
+  const summary = document.getElementById('fSummary').value.trim();
+  if (!title || !summary) return toast('Başlık ve özet zorunludur.');
+  STATE.project.findings.push({
+    title,
+    confidence: document.getElementById('fConf').value,
+    boa_ref: document.getElementById('fRef').value.trim(),
+    date_label: document.getElementById('fDate').value.trim(),
+    summary,
+    accent: STATE.project.findings.length % 2 === 0 ? 'burgundy' : 'gold'
+  });
+  document.getElementById('fTitle').value = '';
+  document.getElementById('fSummary').value = '';
+  renderFindings();
+  toast('Arşiv bulgusu eklendi — PDF raporuna otomatik dahil olacak!');
+};
+
+// Crop & add plate
+document.getElementById('btnAddPlate').onclick = async () => {
+  if (!STATE.project) return toast('Önce bir dosya veya demo yükleyin.');
+  const file = document.getElementById('plateFile').files[0];
+  if (!file) return toast('Lütfen bir belge görüntüsü seçin.');
+  const fd = new FormData();
+  fd.append('file', file);
+  fd.append('mode', document.getElementById('plateMode').value);
+  const resp = await fetch('/api/plate/crop', { method: 'POST', body: fd });
+  if (!resp.ok) return toast('Görsel kırpılamadı.');
+  const data = await resp.json();
+  STATE.platePreviews[data.image_path] = data.preview_data_url;
+  STATE.project.plates.push({
+    code: document.getElementById('pCode').value.trim() || 'L01',
+    title: document.getElementById('pTitle').value.trim() || 'Osmanlıca Belge Kesiti',
+    boa_ref: document.getElementById('pRef').value.trim() || 'BOA',
+    image_path: data.image_path,
+    caption: document.getElementById('pCap').value.trim() || '1:1 arşiv kanıt kesiti.',
+    section: 'general'
+  });
+  renderPlates();
+  toast('Kanıt levhası oluşturuldu ve rapora eklendi!');
+};
+
+// Export PDF
+document.getElementById('btnExportPdf').onclick = async () => {
+  if (!STATE.project) return;
+  toast('A4 PDF raporu yerel motorla üretiliyor...');
+  const resp = await fetch('/api/export/pdf', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(STATE.project)
+  });
+  if (!resp.ok) {
+    const err = await resp.json().catch(() => ({ detail: 'PDF hatası' }));
+    return toast('PDF Hatası: ' + err.detail);
+  }
+  const blob = await resp.blob();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STATE.project.kisi.replace(/\s+/g,'_')}_Soykutugu_Raporu.pdf`;
+  a.click();
+  toast('A4 PDF raporu indirildi!');
+};
+
+// Calendar
+document.getElementById('calMode').onchange = (e) => {
+  const isMil = e.target.value === 'miladi';
+  document.getElementById('calIsoWrap').style.display = isMil ? 'block' : 'none';
+  document.getElementById('calDayWrap').style.display = isMil ? 'none' : 'block';
+  document.getElementById('calMonthWrap').style.display = isMil ? 'none' : 'block';
+  document.getElementById('calYearWrap').style.display = isMil ? 'none' : 'block';
+};
+
+async function runCal() {
+  const mode = document.getElementById('calMode').value;
+  const payload = {
+    mode,
+    day: document.getElementById('calDay').value,
+    month: document.getElementById('calMonth').value,
+    year: Number(document.getElementById('calYear').value),
+    date_str: document.getElementById('calIso').value
+  };
+  const resp = await fetch('/api/calendar', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+  });
+  const data = await resp.json();
+  if (!resp.ok) return toast('Tarih hatası: ' + data.detail);
+  document.getElementById('calOutput').innerHTML = `
+    <div class="cal-result">
+      <div class="cal-box"><div class="cal-lbl">Milâdî (Gregoryen)</div><div class="cal-val">${data.miladi}</div></div>
+      <div class="cal-box"><div class="cal-lbl">Hicrî (Kamerî)</div><div class="cal-val">${data.hicri}</div></div>
+      <div class="cal-box"><div class="cal-lbl">Rûmî (Malî)</div><div class="cal-val">${data.rumi}</div></div>
+    </div>`;
+}
+function presetCal(mode, d, m, y) {
+  document.getElementById('calMode').value = mode;
+  document.getElementById('calMode').dispatchEvent(new Event('change'));
+  document.getElementById('calDay').value = d;
+  document.getElementById('calMonth').value = m;
+  document.getElementById('calYear').value = y;
+  runCal();
+}
+document.getElementById('btnConvertCal').onclick = runCal;
+document.getElementById('tableSearch').oninput = (e) => renderFullTable(e.target.value);
+
+// Run initial calendar conversion on load
+runCal();
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# PRIVACY / KVKK GUARD — Never commit personal genealogy files, e-Devlet PDFs, or watermarked BOA scans!
+arastirma*/
+private/
+workspace_data/
+Soyagaci_Arsiv/
+belge_gorselleri/
+kanit_kesitleri/
+pdf_plates/
+pdf_qa/
+zooms/
+output/
+*Alt-Ust-Soy*
+*Alt_Ust_Soy*
+*Alt-Üst-Soy*
+*Soykutugu_Raporu*.pdf
+*.zip
+*.rar
+!examples/**/*.json
+!examples/**/*.jpg
+!examples/**/*.png
+!docs/screenshots/*.png
+!docs/screenshots/*.jpg
