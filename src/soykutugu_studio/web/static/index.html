@@ -224,6 +224,7 @@
   <button class="tab-btn" data-tab="evidence">3. Arşiv Bulguları &amp; Levha Stüdyosu</button>
   <button class="tab-btn" data-tab="calendar">4. Osmanlıca Tarih Çevirici</button>
   <button class="tab-btn" data-tab="petitions">5. 1905 Dilekçe &amp; Tam Kütük</button>
+  <button class="tab-btn" data-tab="guide">6. Osmanlı Arşivi Rehberi</button>
 </nav>
 
 <main>
@@ -405,6 +406,52 @@
     <div class="card">
       <h3>Tam e-Devlet Kayıt Tablosu <input id="tableSearch" placeholder="Ad, baba, köy veya C-H-B ara..." style="width:240px;font-weight:400;" /></h3>
       <div style="overflow-x:auto;" id="fullTableWrap"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: OTTOMAN ARCHIVAL RESEARCH GUIDE -->
+  <section class="tab-panel" id="tab-guide">
+    <div class="card">
+      <h3>Osmanlı Kayıtları Nasıl Araştırılır? — 6 Adımlık Tam Yol Haritası (2026 → 1500)</h3>
+      <div class="grid-2">
+        <div>
+          <p style="font-size:13px;margin-bottom:8px;"><strong>1. Kütük Duvarı &amp; Eski Köy Adı:</strong> e-Devlet PDF'inizi yükleyin. <code>01/07/18xx</code> tarihleri Osmanlıca yıl yuvarlamasıdır; <code>BSN &gt; 1</code> ise kapalı kütükte daha eski dedeler vardır. Cumhuriyet'te değişen köy/kaza adını (ör. <em>İstanos → Korkuteli</em>, <em>Zile / Gölpazarı / eski nahiye adları</em>) mutlaka doğrulayın.</p>
+          <p style="font-size:13px;margin-bottom:8px;"><strong>2. 1905 (Rûmî 1320) Lakap Köprüsü:</strong> 1934 öncesi soyadı değil <strong>sülâle lakabı</strong> (<em>…oğlu / …zâde</em>) kullanılırdı. Sekme 5'teki hazır dilekçeyle İlçe Nüfus Müdürlüğü'nden kapalı 1905 lakabını alın.</p>
+          <p style="font-size:13px;margin-bottom:8px;"><strong>3. BOA Özel Arama Sırası (<code>katalog.devletarsivleri.gov.tr</code>):</strong> Tek sekmede, sakin ve sıralı (<code>&ge; 3.4 sn</code>, HTTP 418 korumalı) olarak sırayla <code>NFS.d</code> (1831–1845 nüfus — <em>kaza adıyla</em>), <code>ML.VRD.TMT.d</code> (1844–1845 temettuat — <em>köy adıyla</em>), <code>C..EV.. / A.}DVN. / MVL</code> (ferman &amp; köy mahzarları) ve <code>MAD.d / TT.d</code> (1500–1700) fonlarını tarayın.</p>
+        </div>
+        <div>
+          <p style="font-size:13px;margin-bottom:8px;"><strong>4. Önce Fihrist → İkili Arama → Nokta Atışı <code>Mi</code>:</strong> Önce <code>Mi=0</code> (bilgi formu), <code>Mi=1..2</code> (fihrist) ve <code>Mi=son</code> (kaza toplamı &amp; mühürler) pozlarına bakın. Fihrist yoksa orta sayfalardan ikili bölmeyle 4–5 hamlede köyünüze inin.</p>
+          <p style="font-size:13px;margin-bottom:8px;"><strong>5. Sağdan Sola 2×–3× Yakınlaştırma &amp; Sağlama:</strong> Çift varaklarda önce <strong>sağ</strong>, sonra <strong>sol</strong> sayfa okunur. Yaş (<code>سن</code>) ile yıl (<code>سنه</code>) ayrımını ve <code>٢ (2) ↔ ٦ (6)</code>, <code>٥ (5) ↔ ٠ (0)</code>, <code>٧ (7) ↔ ٨ (8)</code> rakamlarını 3× kırpıp Temettuat kuruş toplamlarını kalem kalem toplayarak doğrulayın.</p>
+          <p style="font-size:13px;margin-bottom:8px;"><strong>6. Kadın Atalar &amp; Göçmenler:</strong> 1831–1845 <code>NFS.d</code> yalnızca erkekleri yazar; kadın atalar için 1905 Esas Defteri ve <strong>Şer'iyye Sicilleri (<code>MŞH.ŞSC.d</code> / <code>kadisicilleri.org</code>) tereke</strong> kayıtlarına, mübadiller için <code>BCA 130-16-13-2</code> fonuna bakın.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Osmanlıca (Hint-Arap) Rakamlar &amp; Hâne Anatomisi</h3>
+        <table style="text-align:center;margin-bottom:12px;">
+          <thead><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead>
+          <tbody><tr style="font-size:17px;font-weight:700;color:var(--burgundy-dark);"><td>٠</td><td>١</td><td>٢</td><td>٣</td><td>٤</td><td>٥</td><td>٦</td><td>٧</td><td>٨</td><td>٩</td></tr></tbody>
+        </table>
+        <pre style="background:#FAF7F2;border:1px solid var(--border);border-radius:8px;padding:12px;font-size:12.5px;line-height:1.55;">خانه ١٢   (Hâne 12)   ·   نفر ٣١  (Nefer 31)
+Eşkâl:   Orta boylu, kara sakallı
+Kişi:    Osman veled-i Mustafa
+سن ٣٢    (Sin / Yaş: 32  →  1840'ta d. ~1808)
+اوغلى سليمان · سن ٢  (Oğlu Süleyman, yaş: 2 → d. ~1838)</pre>
+      </div>
+      <div class="card">
+        <h3>Bilimsel Kanıt Seviyeleri (Sıfır Halüsinasyon)</h3>
+        <table>
+          <thead><tr><th>Etiket</th><th>Anlamı</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge b-kesin">KESİN KANIT</span></td><td>Ferman, mühür, vergi yekûnu veya 1905 lakap kaydıyla %100 sabitlenmiş olgu.</td></tr>
+            <tr><td><span class="badge b-guclu">ÇOK GÜÇLÜ EŞLEŞME</span></td><td>Tüm köy okunarak baba–oğul + yaş 1–2 hâneye daralan ve 1845 Temettuat ile teyit edilen eşleşme.</td></tr>
+            <tr><td><span class="badge b-iz">GÜÇLÜ ADAY</span></td><td>1850–1880 atasının babasını 1840 sayımında yaş/isimle daraltan aday listesi.</td></tr>
+            <tr><td><strong>1905 KÖPRÜSÜ</strong></td><td>İlçe Nüfus Müdürlüğü kapalı kütük &amp; lakap incelemesiyle kesinleşecek hâne.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 </main>

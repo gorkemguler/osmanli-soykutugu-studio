@@ -63,3 +63,8 @@ soykutugu tarih rumi 1 Mart 1320
 soykutugu build-pdf calisma/proje.json -o calisma/Aile_Soykutugu_Raporu.pdf --qa-dir calisma/pdf_qa/
 ```
 - `pdf_qa/page_*.png` içindeki **tüm sayfaları** tek tek görsel olarak kontrol et; sayfa taşması veya kırpılma varsa düzeltip yeniden üret.
+
+## 3. Başvuru Rehberleri
+- [Osmanlı Kayıtları Nasıl Araştırılır? — Tam Rehber (2026 → 1500)](../docs/OSMANLI_KAYITLARI_ARASTIRMA_REHBERI.md)
+- [Fon Kodları, Takvim ve Paleografi Rehberi](references/fon-kodlari-ve-paleografya-rehberi.md)
+- [Göçmen ve Mübadil Aileler İçin Rehber](references/gocmen-ve-mubadil-rehberi.md)

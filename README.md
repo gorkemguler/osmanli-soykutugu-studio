@@ -35,6 +35,22 @@
 
 ---
 
+## Osmanlı Kayıtları Nasıl Araştırılır? (Özet Yol Haritası)
+
+e-Devlet *Alt-Üst Soy Bilgisi* belgeniz 1840–1905 arasında kesildiğinde izlenecek **6 adımlık bilimsel Osmanlı Arşivi yöntemi**:
+
+1. **Kütük Duvarını Çıkar (`soykutugu analyze`):** En eski doğum yıllarını, `Cilt-Hâne-BSN` başlangıçlarını (ör. `BSN > 1` ise kapalı kütükte daha eski dedeler vardır) ve köyün/kazanın **eski Osmanlıca adını** tespit et.
+2. **1905 (Rûmî 1320) Lakap Köprüsünü Al:** e-Devlet'te gizlenen eski sülâle lakabını (`...oğlu / ...zâde`) ve 1905 öncesi ölen babayı öğrenmek için ilgili **İlçe Nüfus Müdürlüğü**'ne hazır dilekçeyle başvur.
+3. **BOA Kataloğunda Doğru Fonu Sıralı Tara (`katalog.devletarsivleri.gov.tr`):** `Özel Arama` ekranında sırayla **`NFS.d`** (1831–1845 nüfus — **kaza adıyla**), **`ML.VRD.TMT.d`** (1844–1845 temettuat — **köy adıyla**), **`C..EV.. / A.}DVN. / MVL`** (ferman & köy mahzarları) ve **`MAD.d / TT.d`** (1500–1700) fonlarını tek sekmede, yavaş ve sıralı (`>= 3.4 sn`, WAF `HTTP 418` korumalı) tara.
+4. **Önce Fihrist → İkili Arama → Nokta Atışı Poz (`Mi`):** Tüm defteri taramak yerine önce `Mi=0` (bilgi formu), `Mi=1..2` (fihrist) ve `Mi=son` (toplam & mühür) pozlarına bak; fihrist yoksa ikili bölmeyle 4–5 hamlede köyüne in.
+5. **Sağdan Sola 2×–3× Yakınlaştırma & Aritmetik Sağlama:** Çift varaklı defterlerde önce **sağ**, sonra **sol** sayfayı oku (`soykutugu plate --split right|left`); kritik yaş/kuruş rakamlarını (`٢/٦`, `٥/٠`, `٧/٨`) mutlaka 2×–3× kırpıp Temettuat gelir toplamlarını kalem kalem toplayarak doğrula.
+6. **Çift-Defter Çapraz Kontrol & Dürüst Etiketleme:** 1840 Nüfus (`NFS.d`) + 1845 Temettuat (`ML.VRD.TMT.d`) + 1905 Esas Defteri üçlüsüyle çapraz doğrula; her bulguyu `[KESİN KANIT]`, `[ÇOK GÜÇLÜ EŞLEŞME]`, `[GÜÇLÜ ADAY]` veya `[1905 KÖPRÜSÜ]` etiketiyle raporla.
+
+> **📖 Eksiksiz Ayrıntılı El Kitabı:** Tüm fon kodları, Osmanlıca defter anatomisi, rakam tablosu, kadın atalar için şer'iyye sicilleri, göçmen/mübadil kaynakları ve en sık yapılan 7 hata için tam kılavuzu okuyun:  
+> 👉 **[Osmanlı Kayıtları Nasıl Araştırılır? — Tam Soykütüğü Rehberi (2026 → 1500)](docs/OSMANLI_KAYITLARI_ARASTIRMA_REHBERI.md)**
+
+---
+
 ## Gizlilik ve KVKK Prensibi
 
 - **%100 Local-First:** Web Stüdyosu yalnızca `127.0.0.1` üzerinde çalışır; yüklediğiniz e-Devlet PDF'leri, nüfus kayıtları ve arşiv taramaları hiçbir dış sunucuya veya buluta gönderilmez.
@@ -119,7 +135,9 @@ osmanli-soykutugu-studio/
 │   └── web/               # FastAPI yerel sunucu + tek dosya modern Web Stüdyosu
 ├── skill/                 # Ajan becerisi (`SKILL.md`), `dab_helpers.js` ve rehberler
 ├── examples/              # %100 kurgusal/sentetik demo ailesi ve demo levhaları
-├── docs/screenshots/      # Web Stüdyosu ve PDF önizleme ekran görüntüleri
+├── docs/
+│   ├── OSMANLI_KAYITLARI_ARASTIRMA_REHBERI.md  # Adım adım tam Osmanlı arşivi kılavuzu (2026 → 1500)
+│   └── screenshots/       # Web Stüdyosu ve PDF önizleme ekran görüntüleri
 └── tests/                 # Birim, API, PDF ve otomatik Gizlilik/PII koruma testleri
 ```
 
