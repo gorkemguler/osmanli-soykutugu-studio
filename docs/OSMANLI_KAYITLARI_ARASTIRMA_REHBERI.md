@@ -269,3 +269,7 @@ Bu rehberdeki her aşama, **Osmanlı Soykütüğü Stüdyosu** araçlarıyla do�
 | **5. Hicrî / Rûmî / Milâdî Çeviri** | `soykutugu tarih hicri 29 Z 1256` | **Sekme 4 — Osmanlıca Tarih Çevirici** |
 | **6. 1:1 Kanıt Levhası Kırpma** | `soykutugu plate tarama.jpg --split right -o L01.jpg` | **Sekme 3 — Arşiv Bulguları & Levha Stüdyosu** |
 | **7. Paylaşılabilir A4 PDF & Görsel QA** | `soykutugu build-pdf proje.json -o Rapor.pdf --qa-dir qa/` | Üst bar → **A4 PDF Rapor İndir** |
+
+> **🤖 Tüm Bu Aşamaları Yapay Zekâ Ajanına Otomatik Yaptırmak İster misiniz?**  
+> **Google Antigravity**, **Claude Code**, **Cursor**, **Windsurf**, **Gemini CLI** ve **Codex CLI** için Chrome DevTools MCP kurulumu ve hazır kopyala–yapıştır prompt paketi için bkz.:  
+> 👉 **[Yapay Zekâ Ajanları ile Otomasyon Rehberi](YAPAY_ZEKA_ILE_OTOMASYON_REHBERI.md)**

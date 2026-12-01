@@ -51,6 +51,19 @@ e-Devlet *Alt-Üst Soy Bilgisi* belgeniz 1840–1905 arasında kesildiğinde izl
 
 ---
 
+## Yapay Zekâ Ajanları ile Tam Otomasyon (Antigravity · Claude Code · Cursor · Gemini CLI)
+
+Yukarıdaki tüm katalog taramalarını, 1831–1845 defter indirmelerini, 2×–3× Osmanlıca paleografi okumalarını ve A4 PDF rapor üretimini **şifrenizi hiçbir yere vermeden** yapay zekâ ajanınıza uçtan uca otomatize ettirebilirsiniz:
+
+1. **Chrome DevTools MCP'yi bağlayın** (Antigravity'de yerleşik eklenti; Claude Code'da `claude mcp add chrome-devtools -- npx -y chrome-devtools-mcp@latest`; Cursor/VS Code/Gemini CLI/Codex CLI için hazır JSON/TOML ayarları rehberde).
+2. **Chrome'da `katalog.devletarsivleri.gov.tr` girişinizi bizzat yapın.**
+3. **Ajanınıza e-Devlet PDF'inizi verip `skill/SKILL.md` ile hazır ana promptu yapıştırın** — ajan `>= 3.4 sn` sıralı (WAF `HTTP 418` korumalı) aramayı, fihrist/ikili arama indirmesini, 2×–3× paleografi kırpmasını, aritmetik sağlamayı ve görsel QA'lı A4 PDF üretimini baştan sona otomatik tamamlar!
+
+> **🤖 Kurulum, MCP Yapılandırması ve 4 Hazır Kopyala–Yapıştır Prompt:**  
+> 👉 **[Yapay Zekâ Ajanları ile Otomasyon Rehberi (Antigravity · Claude Code · Cursor · Codex · Gemini CLI)](docs/YAPAY_ZEKA_ILE_OTOMASYON_REHBERI.md)**
+
+---
+
 ## Gizlilik ve KVKK Prensibi
 
 - **%100 Local-First:** Web Stüdyosu yalnızca `127.0.0.1` üzerinde çalışır; yüklediğiniz e-Devlet PDF'leri, nüfus kayıtları ve arşiv taramaları hiçbir dış sunucuya veya buluta gönderilmez.
@@ -137,6 +150,7 @@ osmanli-soykutugu-studio/
 ├── examples/              # %100 kurgusal/sentetik demo ailesi ve demo levhaları
 ├── docs/
 │   ├── OSMANLI_KAYITLARI_ARASTIRMA_REHBERI.md  # Adım adım tam Osmanlı arşivi kılavuzu (2026 → 1500)
+│   ├── YAPAY_ZEKA_ILE_OTOMASYON_REHBERI.md     # Antigravity, Claude Code, Cursor & CLI tam otomasyon kılavuzu
 │   └── screenshots/       # Web Stüdyosu ve PDF önizleme ekran görüntüleri
 └── tests/                 # Birim, API, PDF ve otomatik Gizlilik/PII koruma testleri
 ```

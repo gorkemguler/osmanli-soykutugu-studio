@@ -66,5 +66,6 @@ soykutugu build-pdf calisma/proje.json -o calisma/Aile_Soykutugu_Raporu.pdf --qa
 
 ## 3. Başvuru Rehberleri
 - [Osmanlı Kayıtları Nasıl Araştırılır? — Tam Rehber (2026 → 1500)](../docs/OSMANLI_KAYITLARI_ARASTIRMA_REHBERI.md)
+- [Yapay Zekâ Ajanları ile Otomasyon Rehberi (Antigravity · Claude Code · Cursor · CLI)](../docs/YAPAY_ZEKA_ILE_OTOMASYON_REHBERI.md)
 - [Fon Kodları, Takvim ve Paleografi Rehberi](references/fon-kodlari-ve-paleografya-rehberi.md)
 - [Göçmen ve Mübadil Aileler İçin Rehber](references/gocmen-ve-mubadil-rehberi.md)

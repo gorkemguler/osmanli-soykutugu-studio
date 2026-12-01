@@ -453,6 +453,31 @@ Kişi:    Osman veled-i Mustafa
         </table>
       </div>
     </div>
+
+    <div class="card">
+      <h3>
+        🤖 Yapay Zekâ Ajanları ile Otomatik Arama (Antigravity · Claude Code · Cursor · Gemini CLI)
+        <button class="btn-soft" id="btnCopyAgentPrompt">📋 Ana Promptu Kopyala</button>
+      </h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">
+        Şifrenizi paylaşmadan, kendi Chrome tarayıcınızda <code>katalog.devletarsivleri.gov.tr</code> oturumunu bizzat açıp
+        <strong>Chrome DevTools MCP</strong> üzerinden tüm katalog taramasını, sıralı (<code>&ge; 3.4 sn</code>) varak indirmesini,
+        2×–3× paleografi okumasını ve A4 PDF üretimini ajana otomatik yaptırabilirsiniz:
+      </p>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div style="background:#FAF7F2;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:12.5px;">
+          <strong>Google Antigravity:</strong> <code>chrome-devtools</code> eklentisini açın, projeyi workspace yapın, Chrome'da BOA'ya giriş yapın ve PDF'inizle aşağıdaki promptu gönderin.
+        </div>
+        <div style="background:#FAF7F2;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:12.5px;">
+          <strong>Claude Code / Cursor / CLI:</strong> <code>claude mcp add chrome-devtools -- npx -y chrome-devtools-mcp@latest --browser-url=http://127.0.0.1:9222</code> ile açık Chrome'unuzu bağlayın ve <code>skill/SKILL.md</code> ile başlatın.
+        </div>
+      </div>
+      <pre id="agentMasterPrompt" style="white-space:pre-wrap;background:#FDFBF7;border:1px dashed #B89D72;border-radius:8px;padding:12px;font-size:12.2px;line-height:1.5;">skill/SKILL.md ve docs/OSMANLI_KAYITLARI_ARASTIRMA_REHBERI.md kurallarına uy.
+1) Eklediğim e-Devlet Alt-Üst Soy PDF'ini `soykutugu parse` ile JSON'a kilitle ve Kütük Duvarını çıkar.
+2) Açık Chrome sekmesindeki `katalog.devletarsivleri.gov.tr` oturumumda `skill/dab_helpers.js` ile SIRALI (&gt;= 3400 ms, sıfır Promise.all; HTTP 418/CAPTCHA görürsen hemen dur) olarak NFS.d, ML.VRD.TMT.d, C..EV.., A.}DVN., MVL ve TT.d fonlarını tara.
+3) Önce fihrist (Mi=0,1,2) ve kapanış mührü (Mi=son) pozlarını indir; ardından hedef köylerin sayfalarını paketler hâlinde çekip 2×–3× kırpmayla oku ve Temettuat kuruş toplamlarını aritmetik sağlamayla doğrula.
+4) 1:1 kanıt levhaları, Baba/Anne SVG soy ağaçları, bütçeli e-Satış Mi listesi ve 1905 Nüfus Müdürlüğü dilekçeleriyle paylaşılabilir A4 PDF raporunu üretip her sayfayı Ghostscript ile görsel kontrol et.</pre>
+    </div>
   </section>
 </main>
 
@@ -776,6 +801,10 @@ function presetCal(mode, d, m, y) {
 }
 document.getElementById('btnConvertCal').onclick = runCal;
 document.getElementById('tableSearch').oninput = (e) => renderFullTable(e.target.value);
+document.getElementById('btnCopyAgentPrompt').onclick = () => {
+  navigator.clipboard?.writeText(document.getElementById('agentMasterPrompt').textContent);
+  toast('Yapay zekâ otomasyon ana promptu panoya kopyalandı!');
+};
 
 // Run initial calendar conversion on load
 runCal();
